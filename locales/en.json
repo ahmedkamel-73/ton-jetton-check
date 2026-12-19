@@ -266,7 +266,8 @@
       "liquidity": "no trading pairs visible to the index, or the index refused the request",
       "lplock": "LP lock lives outside the token contract and the tool does not read LP wallets"
     },
-    "cause_line_one": "Question {question}: {cause}"
+    "cause_line_one": "Question {question}: {cause}",
+    "code_admin_irreversible": "This code has no path back to an admin once it is dropped: every admin message checks against the current admin, and with no admin that check fails. A fact about the code, not about this token's history."
   },
   "history": {
     "timeline_title": "Timeline: {name}",
@@ -427,6 +428,7 @@
       "mint": "Mint",
       "liquidity": "Liquidity",
       "balance_code_unknown": "not read — the wallet code is not known to the tool"
-    }
+    },
+    "code_irreversible": "and this code has no path to set an admin again once it is gone"
   }
 }

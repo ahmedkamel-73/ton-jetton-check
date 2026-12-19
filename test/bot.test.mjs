@@ -404,6 +404,19 @@ test('admin مش مفهوم -> مفيش سطر «admin_address فاضي»، ود
   for (const ev of indexed) assert.equal(ev.source, sources().INDEXER_V3);
 });
 
+test('الأدمن مش موجود + كود مفيهوش رجوع -> السطر بيقول إن ده نهائي، كحقيقة عن الكود', async () => {
+  setLang('ar');
+  const r = fakeResult();
+  const adminFlag = r.flags.find((f) => f.key === 'admin');
+  adminFlag.status = 'no';
+  adminFlag.summary = 'لأ — مفيش أدمن';
+  const withCode = shortReport({ ...r, minterImpl: { id: 'acton-jetton-v2-1-minter', admin_irreversible: true } });
+  assert.match(withCode, /مفيهوش طريق لإرجاع أدمن/);
+  // من غير الخاصية: مفيش ادعاء
+  const without = shortReport({ ...r, minterImpl: { id: 'acton-jetton-v2-1-minter' } });
+  assert.doesNotMatch(without, /مفيهوش طريق/);
+});
+
 test('حاملين من غير رصيد -> مفيش نسبة، ومفيش crash (Cannot convert undefined to a BigInt)', async () => {
   const { buildFlags } = await import('../src/checks.js');
   setLang('ar');

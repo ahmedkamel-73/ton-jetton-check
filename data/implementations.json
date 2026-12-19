@@ -73,7 +73,8 @@
       "has_change_metadata": true,
       "has_upgrade": true,
       "has_call_to": false,
-      "has_drop_admin": true
+      "has_drop_admin": true,
+      "admin_irreversible": true
     }
   }
 }

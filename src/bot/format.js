@@ -19,7 +19,7 @@ function shortValue(key, flag) {
 }
 
 export function shortReport(result) {
-  const { token, address, flags, walletCode, walletImpl, chain } = result;
+  const { token, address, flags, walletCode, walletImpl, minterImpl, chain } = result;
   const out = [];
   const get = (k) => flags.find((f) => f.key === k);
 
@@ -50,7 +50,13 @@ export function shortReport(result) {
   if (walletImpl) {
     const name = implText(walletImpl.id, 'name');
     out.push('');
-    out.push(walletCode?.verified ? t('bot.code_line', { name }) : t('bot.code_unverified', { name }));
+    let line = walletCode?.verified ? t('bot.code_line', { name }) : t('bot.code_unverified', { name });
+    // حقيقة عن الكود مش عن تاريخ العملة: لو الأدمن مش موجود، والتنفيذ نفسه
+    // مفيهوش أي مسار يرجّع بيه أدمن، بنقول كده في سطر الكود.
+    if (minterImpl?.admin_irreversible && admin?.status === 'no') {
+      line += ` — ${t('bot.code_irreversible')}`;
+    }
+    out.push(line);
   } else if (walletCode?.hash) {
     out.push('');
     out.push(t('bot.code_unknown', { hash: walletCode.hash.slice(0, 12) }));

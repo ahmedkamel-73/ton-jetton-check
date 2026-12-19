@@ -102,6 +102,9 @@ export function renderReport({ address, token, chain, walletCode, walletImpl, mi
     out.push(
       `${pad('')} ${minterImpl ? t('report.code_known', { name: implText(minterImpl.id, 'name') }) : t('report.code_unknown_impl')}`,
     );
+    if (minterImpl?.admin_irreversible) {
+      out.push(`${pad('')} ${t('report.code_admin_irreversible')}`);
+    }
   } else {
     out.push(`${pad(t('report.code_master'))} ${t('report.code_no_master')}`);
   }
