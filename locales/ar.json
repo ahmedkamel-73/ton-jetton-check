@@ -2,13 +2,15 @@
   "lang": "ar",
   "dir": "rtl",
   "src": {
-    "chain": "الأونشين — toncenter get_jetton_data",
+    "chain": "الأونشين — get_jetton_data",
     "code": "كود العقد (اتقرا من الأونشين واتحسب هاشه محليًا)",
     "impl": "سجل التنفيذات data/implementations.json",
     "source": "كود المصدر المنشور",
     "spec": "مواصفة TEP-74",
     "indexer": "فهرس tonapi (مش الأونشين)",
-    "market": "سوق DexScreener (مش الأونشين)"
+    "market": "سوق DexScreener (مش الأونشين)",
+    "indexer_v3": "فهرس toncenter v3 (مش الأونشين)",
+    "storage": "الأونشين — data cell بتاع الماستر (اتفكّ عندنا)"
   },
   "status": {
     "yes": "أيوه",
@@ -69,7 +71,11 @@
       "ev_wallet": "الحساب نوعه محفظة (مفتاح واحد)",
       "ev_contract": "الحساب نوعه عقد (مش محفظة)",
       "ev_name": "اسم مسجل: {name}",
-      "ev_scam": "الفهرس معلّمه كـ scam"
+      "ev_scam": "الفهرس معلّمه كـ scam",
+      "ev_unparsed": "الرد رجع admin_address بشكل مش خلية ومقدرناش نفكّه، فالإجابة مش معروفة من الأونشين.",
+      "ev_indexed": "الفهرس (toncenter v3) بيقول إن الأدمن: {address} — وده مش حكم من العقد نفسه، العقد رجّع شكل مش مفهوم.",
+      "ev_storage_none": "data cell بتاع الماستر اتفكّ عندنا: مفيش فيه مكان لعنوان أدمن أصلاً (المعروض + فلاج السك وخلاص).",
+      "ev_indexed_conflict": "فهرس toncenter v3 بيقول إن فيه أدمن ({address}) — ده تعارض مع قراءتين من الأونشين، وبنكتبه بدل ما نخبّيه."
     },
     "mint": {
       "question": "لسه فيه سلطة سك (mint) شغالة؟",
@@ -170,7 +176,7 @@
       "ev_source": "الأرقام دي من فهرس: التوزيع محتاج حد يمشي على كل محافظ العملة، ودي حاجة مش متاحة من get-method",
       "ev_none": "مفيش بيانات حاملين متاحة من الفهرس في الوقت ده",
       "answer": "أكبر حامل {top1} — أكبر 10 {top10}",
-      "summary": "أكبر 10: {pct}"
+      "summary": "{pct}"
     },
     "liquidity": {
       "question": "السيولة فين وقد إيه؟",
@@ -236,7 +242,15 @@
     "sources_notes": "ملاحظات المصادر:",
     "disclaimer": "الأداة بتقول وقائع ومصادرها، مش نصيحة شراء أو بيع أو احتفاظ.",
     "supply_line": "{supply} {symbol} — {raw} وحدة صغرى",
-    "supply_raw_line": "{raw} وحدة صغرى (عدد الخانات العشرية مش معروف)"
+    "supply_raw_line": "{raw} وحدة صغرى (عدد الخانات العشرية مش معروف)",
+    "cause_head": "اللي مش مقروء — بالسبب مش بالسطر:",
+    "cause_line": "الأسئلة {questions}: {cause}",
+    "cause": {
+      "code": "كود المحفظة/الماستر مش في سجل التنفيذات، فمش عارفين الكود بيسمح بإيه",
+      "liquidity": "مفيش أزواج تداول ظاهرة للفهرس، أو الفهرس رفض الطلب",
+      "lplock": "قفل السيولة بره عقد العملة، والأداة مش بتقرا محافظ الـLP"
+    },
+    "cause_line_one": "السؤال {question}: {cause}"
   },
   "history": {
     "timeline_title": "الخط الزمني: {name}",
@@ -297,7 +311,8 @@
     "tracked_none": "مفيش عناوين متتبعة.",
     "tracked_header": "العناوين المتتبعة ({n}):",
     "tracked_days": " — {n} يوم مسجل",
-    "unknown_lang": "لغة غير مدعومة: {lang} — المتاح: ar, en"
+    "unknown_lang": "لغة غير مدعومة: {lang} — المتاح: ar, en",
+    "error_stack_shape": "الستاك اللي رجع من العقد مش بالشكل المتوقع (قيمة مش خلية). جرّبت مرتين. دي مشكلة في اللي بيرد على الاستعلام، مش في العقد نفسه."
   },
   "notes": {
     "indexer_meta_failed": "فهرس tonapi مردّش على بيانات العملة: {message}",
@@ -306,7 +321,15 @@
     "master_hash_mismatch": "بصمة كود الماستر اللي حسبناها مش مطابقة لللي الفهرس قال عليه — استخدمنا اللي حسبناه.",
     "master_hash_failed": "مقدرناش نحسب بصمة كود الماستر محليًا: {message}",
     "library_failed": "مكتبة الكود مردّتش: {message}",
-    "inline_hash_failed": "مقدرناش نحسب هاش الكود المضمّن: {message}"
+    "inline_hash_failed": "مقدرناش نحسب هاش الكود المضمّن: {message}",
+    "v3_failed": "فهرس toncenter v3 مردّش على بيانات الماستر: {message}",
+    "v3_holders_failed": "فهرس toncenter v3 مردّش على الحاملين: {message}",
+    "admin_shape_malformed": "شكل الستاك جت غلط من العقدة ({shape}) — أعدنا القراءة قبل ما نحكم",
+    "method_read_failed": "الـget-method مردّتش: {message}",
+    "storage_read_failed": "مقدرناش نقرا data cell بتاع الماستر: {message}",
+    "supply_mismatch": "المعروض في التخزين ({storage}) مش زي اللي الـget-method قاله ({method}) — المكتوب هو اللي في التخزين.",
+    "mintable_mismatch": "فلاج السك في التخزين ({storage}) مش زي الـget-method ({method}) — سجّلناها كتعارض، والسك بقى «مش معروف».",
+    "admin_mismatch": "الـget-method رجّعت الأدمن addr_none والتخزين فيه عنوان ({storage}) — خدنا عنوان التخزين وسجّلنا الاختلاف."
   },
   "errors": {
     "address_empty": "مفيش عنوان.",
@@ -326,5 +349,68 @@
     "empty_cell": "الخلية رجعت فاضية",
     "cell_short": "الخلية أقصر من المتوقع",
     "library_boc": "مفيش boc في الرد"
+  },
+  "bot": {
+    "help": "ابعتلي عنوان عقد عملة TON وأنا أقولك الوقائع اللي الكود بيسمح بها.\n\n/check <عنوان> — فحص سريع\n/full <عنوان> — التقرير الكامل\n/track <عنوان> — متابعة يومية + سجل\n/untrack <عنوان> — إيقاف المتابعة\n/history <عنوان> — الخط الزمني\n/lang ar|en — تغيير اللغة\n\nمفيش نصايح شراء أو بيع. الأداة بتقول الوقائع ومصدرها، وبتقول «مش معروف من الأونشين» لما الإجابة مش على الشبكة.",
+    "need_address": "ابعت عنوان عقد العملة بعد الأمر. مثال:\n/check EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs",
+    "bad_address": "ده مش عنوان TON صالح. ابعت عنوان عقد العملة نفسه (يبدأ بـ EQ أو UQ، أو بصيغة 0:hex).",
+    "rate_limited": "وصلت حد {limit} فحص في الساعة. جرّب تاني بعد شوية.",
+    "error_generic": "مقدرتش أقرا العقد دلوقتي. جرّب تاني بعد شوية.",
+    "unknown_addr": "مفيش سجل للعنوان ده. اعمله /track الأول.",
+    "tracked": "تمام، بيتابع يوميًا: {address}",
+    "track_ok_history": "اتسجل سطر النهارده. /history لما تحب تشوف الخط الزمني.",
+    "already_tracked": "العنوان ده متابع أصلاً.",
+    "untracked": "اتشال من المتابعة.",
+    "not_tracked": "العنوان ده مش متابع.",
+    "lang_set": "اللغة بقت العربية.",
+    "lang_usage": "استخدم /lang ar أو /lang en.",
+    "code_line": "الكود: {name}",
+    "code_unknown": "الكود: مش معروف عند الأداة (بصمة {hash})",
+    "code_unverified": "الكود: {name} — بس مقدرناش نتأكد إنه هو اللي شغال",
+    "not_known": "مش معروف: {list}",
+    "not_known_none": "كل الأسئلة اللي فوق اتجاوبت من الأونشين أو من كود مقروء.",
+    "footer": "/full التفاصيل الكاملة · /history الخط الزمني · /track متابعة يومية",
+    "chunk_note": "({i}/{n})",
+    "short": {
+      "admin": "الأدمن",
+      "mint": "السك",
+      "freeze": "التجميد",
+      "forcemove": "حركة أرصدة الغير",
+      "upgrade": "تغيير كود العقد",
+      "metadata": "بيانات العملة",
+      "cap": "سقف المعروض",
+      "pause": "إيقاف التداول",
+      "holders": "أكبر 10 حاملين",
+      "liquidity": "السيولة",
+      "lplock": "قفل السيولة",
+      "verified": "التوثيق"
+    },
+    "list_sep": "، ",
+    "shortv": {
+      "admin_yes": "موجود",
+      "admin_no": "مفيش"
+    },
+    "error_detail": "مقدرتش أقرا العقد دلوقتي.\nالسبب اللي رجع: {reason}\nلو ده خطأ شبكة، المشكلة في الاتصال بالسيرفر مش في العقد نفسه.",
+    "error_rate_limited": "طلبات كتير على شبكة TON في وقت قصير، والشبكة رفضت ترد (429). جرّب تاني بعد نص دقيقة.",
+    "unknown_short": "مش مقروء",
+    "unknown_one": "حاجة واحدة مش مقروءة — /full بيقولك هي إيه وليه",
+    "unknown_two": "حاجتين مش مقروءين — /full بيقولك هما إيه وليه",
+    "unknown_many": "{n} حاجات مش مقروءة — /full بيقولك هي إيه وليه",
+    "lead": {
+      "control": "التحكم",
+      "control_admin": "أدمن على العقد: {address}",
+      "control_some": "فيه أدمن على العقد",
+      "control_none": "مفيش أدمن على العقد",
+      "balance": "رصيدك",
+      "balance_both": "الأدمن يقدر يجمّده ويحرّكه",
+      "balance_none": "محدش يقدر يجمّده ولا يحرّكه",
+      "balance_freeze_only": "الأدمن يقدر يجمّده، ومش معروف لو يحرّكه",
+      "balance_move_only": "الأدمن يقدر يحرّكه، ومش معروف لو يجمّده",
+      "supply": "المعروض",
+      "supply_pct": "أكبر 10 حاملين: {pct}",
+      "mint": "السك",
+      "liquidity": "السيولة",
+      "balance_code_unknown": "مش مقروء — كود المحفظة مش معروف عند الأداة"
+    }
   }
 }

@@ -11,10 +11,12 @@
   },
   "scripts": {
     "start": "node bin/jetton-check.js",
-    "test": "node --test test/offline.test.mjs test/diff.test.mjs test/i18n.test.mjs",
+    "test": "node --test test/offline.test.mjs test/diff.test.mjs test/i18n.test.mjs test/bot.test.mjs",
     "snapshot": "node bin/jetton-check.js --snapshot",
     "demo": "node bin/jetton-check.js EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs",
-    "demo:en": "node bin/jetton-check.js EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs --lang en"
+    "demo:en": "node bin/jetton-check.js EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs --lang en",
+    "bot": "node local/poll.js",
+    "mock-telegram": "node tools/mock-telegram.mjs"
   },
   "keywords": [
     "ton",

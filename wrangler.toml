@@ -1,0 +1,22 @@
+name = "jetton-check-bot"
+main = "workers/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+# السجل اليومي: كل يوم 03:17 UTC
+[triggers]
+crons = ["17 3 * * *"]
+
+# التوكن والسر بيتحطوا كـsecrets، مش هنا:
+#   wrangler secret put TELEGRAM_BOT_TOKEN
+#   wrangler secret put WEBHOOK_SECRET
+# (لو حطيت WEBHOOK_SECRET هنا كمان، القيمة دي هتتغلب على الـsecret.)
+[vars]
+RATE_LIMIT_PER_HOUR = "10"
+
+# اعمل الـnamespace بـ:  wrangler kv namespace create JETTON_KV
+# وحط الـid هنا.
+[[kv_namespaces]]
+binding = "JETTON_KV"
+id = "3c5997b25e4f4e0e85a81cee83a92e7e"

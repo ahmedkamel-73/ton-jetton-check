@@ -1,34 +1,19 @@
-// Reads the code registries (data/implementations.json, data/known-codes.json).
+// Reads the implementation registry (data/implementations.json).
+// Imported rather than read from disk so the same code runs on Node and on
+// Cloudflare Workers.
 
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
-
-const HERE = dirname(fileURLToPath(import.meta.url));
-const DATA = join(HERE, '..', 'data');
-
-function load(file, fallback) {
-  try {
-    return JSON.parse(readFileSync(join(DATA, file), 'utf8'));
-  } catch {
-    return fallback;
-  }
-}
+import registry from '../data/implementations.json' with { type: 'json' };
 
 export function loadRegistry() {
-  return load('implementations.json', { wallet_codes: {}, minter_codes: {} });
+  return registry;
 }
 
-export function loadKnownCodes() {
-  return load('known-codes.json', { wallet_codes: {} });
-}
-
-export function walletEntry(registry, hash) {
+export function walletEntry(reg, hash) {
   if (!hash) return null;
-  return registry?.wallet_codes?.[hash] ?? null;
+  return reg?.wallet_codes?.[hash] ?? null;
 }
 
-export function minterEntry(registry, hash) {
+export function minterEntry(reg, hash) {
   if (!hash) return null;
-  return registry?.minter_codes?.[hash] ?? null;
+  return reg?.minter_codes?.[hash] ?? null;
 }

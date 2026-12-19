@@ -52,6 +52,26 @@ class BitReader {
 
 /** MsgAddress slice -> { kind: 'none' | 'std' | 'other', raw, workchain, hash } */
 export function decodeMsgAddress(item) {
+  // toncenter بيرجع admin_address أحيانًا كـ slice أو كـ tvm.list مش كخلية.
+  // لو الشكل مش خلية بنحاول نفكّه، ولو مقدرناش بنقول «مش معروف» —
+  // مش بنقراها «مفيش أدمن»، لأن ده ادعاء غلط على عملة ليها أدمن.
+  if (Array.isArray(item) && (item[0] === 'list' || item[0] === 'tuple')) {
+    const elements = item[1]?.elements;
+    if (Array.isArray(elements) && elements.length > 0) {
+      const inner = elements[0];
+      if (Array.isArray(inner) && (inner[0] === 'cell' || inner[0] === 'slice')) {
+        return decodeMsgAddress(inner);
+      }
+      // عنصر واحد ممكن يكون {"bytes": ..., "@type": ...} من غير الغلاف
+      if (inner && typeof inner === 'object' && (inner.bytes || inner.object)) {
+        return decodeMsgAddress(['cell', inner]);
+      }
+    }
+    return { kind: 'unknown', reason: 'list' };
+  }
+  if (Array.isArray(item) && item[0] === 'slice') {
+    return decodeMsgAddress(['cell', item[1]]);
+  }
   const { buf, bits } = cellBits(item);
   const r = new BitReader(buf, bits);
   const tag = r.read(2);

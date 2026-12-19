@@ -1,0 +1,14 @@
+🔍 NOT — Notcoin
+0:2f956143…3ffc
+
+Admin: none
+Freeze: No
+Move others: No
+Replace code: No (no admin)
+Top 10: 44.11%
+
+Code: jetton-contract wallet (TON Foundation)
+
+Not knowable: Mint, Liquidity, LP lock
+
+/full full details · /history timeline · /track daily tracking

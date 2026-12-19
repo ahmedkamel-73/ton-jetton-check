@@ -14,6 +14,8 @@ export function sources() {
     SOURCE: t('src.source'),
     SPEC: t('src.spec'),
     INDEXER: t('src.indexer'),
+    INDEXER_V3: t('src.indexer_v3'),
+    STORAGE: t('src.storage'),
     MARKET: t('src.market'),
   };
 }
@@ -30,6 +32,9 @@ export function buildFlags({ chain, walletCode, walletImpl, minterCodeHash, mint
   const supply = chain.totalSupply;
   const admin = chain.admin;
   const adminPresent = admin?.kind === 'std';
+  // لو مقدرناش نفك admin_address من الرد، الأسئلة اللي بتعتمد عليه تبقى
+  // «مش معروف من الأونشين» — مفيش تخمين ومفيش ادعاء إن مفيش أدمن.
+  const adminUnknown = admin?.kind === 'unknown';
 
   // ── 1) who controls the master ───────────────────────────────────────────
   {
@@ -45,6 +50,17 @@ export function buildFlags({ chain, walletCode, walletImpl, minterCodeHash, mint
       }
     } else if (admin?.kind === 'none') {
       evidence.push({ text: t('flag.admin.ev_none'), source: SRC.CHAIN });
+      // التخزين نفسه اتفكّ عندنا: لو مفيهوش مكان لعنوان، دي قراءة تانية مستقلة
+      // بتقول نفس الكلام. ولو الفهرس بيدّعي عكس كده، بنكتب التعارض صريح.
+      if (chain.adminStorage === 'none' || chain.adminStorage === 'absent') {
+        evidence.push({ text: t('flag.admin.ev_storage_none'), source: SRC.STORAGE });
+      }
+      if (chain.adminIndexed) {
+        evidence.push({
+          text: t('flag.admin.ev_indexed_conflict', { address: chain.adminIndexed }),
+          source: SRC.INDEXER_V3,
+        });
+      }
     }
     flags.push({
       n: 1,
@@ -65,10 +81,13 @@ export function buildFlags({ chain, walletCode, walletImpl, minterCodeHash, mint
         : t(chain.mintable ? 'flag.mint.ev_flag_true' : 'flag.mint.ev_flag_false');
     const evidence = [
       { text: flagText, source: SRC.CHAIN },
-      {
-        text: adminPresent ? t('flag.mint.ev_admin', { address: admin.raw }) : t('flag.mint.ev_admin_none'),
-        source: SRC.CHAIN,
-      },
+      // سطر الأدمن هنا لازم يوصف اللي اتقرا فعلاً: لو الرد مش مفهوم منكتبش
+      // «فاضي» — الفاضي معناه addr_none، وده ادعاء مش حقيقي.
+      ...(adminPresent
+        ? [{ text: t('flag.mint.ev_admin', { address: admin.raw }), source: SRC.CHAIN }]
+        : admin?.kind === 'none'
+          ? [{ text: t('flag.mint.ev_admin_none'), source: SRC.CHAIN }]
+          : []),
     ];
     if (minterImpl?.has_mint) {
       evidence.push({ text: t('flag.mint.ev_minter_has_mint'), source: SRC.SOURCE });
@@ -325,8 +344,13 @@ export function buildFlags({ chain, walletCode, walletImpl, minterCodeHash, mint
     let answer = UNKNOWN;
     let summary = UNKNOWN;
 
-    if (indexer?.holders?.length) {
-      const top = indexer.holders.slice(0, 10);
+    // بنستخدم بس الحاملين اللي معاهم رصيد فعلي — عنصر من غير رصيد
+    // ميفتحش باب BigInt(undefined) ولا يتحول لصفر كأنه حقيقة.
+    const usableHolders = (indexer?.holders ?? []).filter(
+      (h) => h && h.balance !== undefined && h.balance !== null && /^\d+$/.test(String(h.balance)),
+    );
+    if (usableHolders.length) {
+      const top = usableHolders.slice(0, 10);
       const top1 = top[0];
       const top10 = top.reduce((acc, h) => acc + BigInt(h.balance), 0n);
       const who = top1.owner?.name ?? shortAddress(top1.owner?.address);
@@ -413,6 +437,22 @@ export function buildFlags({ chain, walletCode, walletImpl, minterCodeHash, mint
       summary: v ? answer : UNKNOWN,
       evidence: [{ text: v ? t('flag.verified.ev', { v }) : t('flag.verified.ev_none'), source: SRC.INDEXER }],
     });
+  }
+
+  // admin_address مقروءش: كل سؤال بيعتمد على الأدمن يبقى «مش معروف من الأونشين»
+  if (adminUnknown) {
+    const dependent = new Set(['admin', 'mint', 'freeze', 'forcemove', 'metadata', 'upgrade', 'pause']);
+    for (const f of flags) {
+      if (!dependent.has(f.key)) continue;
+      f.status = 'unknown';
+      f.answer = UNKNOWN;
+      f.summary = UNKNOWN;
+      const extra = [{ text: t('flag.admin.ev_unparsed'), source: SRC.CHAIN }];
+      if (chain.adminIndexed) {
+        extra.push({ text: t('flag.admin.ev_indexed', { address: chain.adminIndexed }), source: SRC.INDEXER_V3 });
+      }
+      f.evidence = [...(f.evidence ?? []), ...extra];
+    }
   }
 
   return flags;

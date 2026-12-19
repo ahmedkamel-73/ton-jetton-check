@@ -8,14 +8,6 @@
 
 import { existsSync, readFileSync } from 'node:fs';
 import { parseAddress } from '../src/address.js';
-import { runGetMethod } from '../src/toncenter.js';
-import { getJettonInfo, getHolders, getAccountCode } from '../src/tonapi.js';
-import { getPairs } from '../src/market.js';
-import { stackNum, decodeMsgAddress, contentKind, offchainUri } from '../src/decode.js';
-import { resolveWalletCode } from '../src/code.js';
-import { bocRootHash } from '../src/boc.js';
-import { loadRegistry, walletEntry, minterEntry } from '../src/registry.js';
-import { buildFlags } from '../src/checks.js';
 import { renderReport, renderJson, renderError, renderHistory, renderSnapshotLine } from '../src/report.js';
 import {
   HISTORY_DIR,
@@ -30,6 +22,7 @@ import {
   upsertEntry,
 } from '../src/history.js';
 import { setLang, t } from '../src/i18n.js';
+import { inspect } from '../src/inspect.js';
 
 function parseArgs(argv) {
   const opts = {
@@ -65,108 +58,6 @@ function parseArgs(argv) {
     else opts.targets.push(a);
   }
   return opts;
-}
-
-async function inspect(target, opts) {
-  const address = parseAddress(target);
-  const notes = [];
-
-  const res = await runGetMethod(address.raw, 'get_jetton_data', []);
-  if (res.exitCode !== 0) throw new Error(t('cli.error_bad_jetton', { code: res.exitCode }));
-  if (res.stack.length < 5) throw new Error(t('cli.error_short_stack'));
-
-  const totalSupply = stackNum(res.stack[0]);
-  const mintableRaw = stackNum(res.stack[1]);
-  const admin = decodeMsgAddress(res.stack[2]);
-  const content = contentKind(res.stack[3]);
-
-  const walletCode = await resolveWalletCode(res.stack[4], notes);
-
-  let indexer = null;
-  try {
-    const info = await getJettonInfo(address.friendly);
-    indexer = {
-      name: info?.metadata?.name ?? null,
-      symbol: info?.metadata?.symbol ?? null,
-      decimals: info?.metadata?.decimals !== undefined ? Number(info.metadata.decimals) : null,
-      verification: info?.verification ?? null,
-      holdersCount: info?.holders_count ?? null,
-      admin: info?.admin ?? null,
-      codeHashHex: info?.code_hash ? Buffer.from(info.code_hash, 'base64').toString('hex') : null,
-    };
-  } catch (err) {
-    notes.push(t('notes.indexer_meta_failed', { message: err.message }));
-  }
-
-  let holders = null;
-  if (opts.holders) {
-    try {
-      const h = await getHolders(address.friendly, 10);
-      holders = Array.isArray(h?.addresses) ? h.addresses : null;
-    } catch (err) {
-      notes.push(t('notes.indexer_holders_failed', { message: err.message }));
-    }
-  }
-
-  let market = null;
-  if (opts.market) {
-    try {
-      market = { pairs: await getPairs(address.friendly) };
-    } catch (err) {
-      notes.push(t('notes.market_failed', { message: err.message }));
-    }
-  }
-
-  const registry = loadRegistry();
-  const walletImpl = walletEntry(registry, walletCode.hash);
-
-  let minterCodeHash = indexer?.codeHashHex ?? null;
-  let minterVerified = false;
-  try {
-    const masterBoc = await getAccountCode(address.friendly);
-    const computed = bocRootHash(masterBoc).toString('hex');
-    minterVerified = !indexer?.codeHashHex || computed === indexer.codeHashHex;
-    minterCodeHash = computed;
-    if (!minterVerified) notes.push(t('notes.master_hash_mismatch'));
-  } catch (err) {
-    notes.push(t('notes.master_hash_failed', { message: err.message }));
-  }
-
-  const minterImpl = minterEntry(registry, minterCodeHash);
-
-  const chain = {
-    totalSupply,
-    decimals: indexer?.decimals ?? null,
-    mintable: mintableRaw === -1n ? true : mintableRaw === 0n ? false : null,
-    admin,
-    contentKind: content,
-    contentUri: content === 'offchain' ? offchainUri(res.stack[3]) : null,
-  };
-
-  const flags = buildFlags({
-    chain,
-    walletCode,
-    walletImpl,
-    minterCodeHash,
-    minterImpl,
-    indexer: indexer ? { ...indexer, holders } : null,
-    market,
-  });
-
-  return {
-    address,
-    token: { name: indexer?.name ?? null, symbol: indexer?.symbol ?? null, decimals: indexer?.decimals ?? null },
-    chain,
-    walletCode,
-    walletImpl,
-    minterCodeHash,
-    minterVerified,
-    minterImpl,
-    flags,
-    notes,
-    meta: { fetchedAt: new Date() },
-    raw: { exitCode: res.exitCode, stack: res.stack, indexer },
-  };
 }
 
 // ── السجل ──────────────────────────────────────────────────────────────────

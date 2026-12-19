@@ -1,0 +1,5 @@
+# للـwrangler dev بس. الملف الحقيقي اسمه .dev.vars وبيتجاهله git.
+# في النشر الحقيقي استخدم:  wrangler secret put TELEGRAM_BOT_TOKEN
+TELEGRAM_BOT_TOKEN=حط_التوكن_هنا_مش_في_الكود
+WEBHOOK_SECRET=change-me-before-deploy
+RATE_LIMIT_PER_HOUR=10

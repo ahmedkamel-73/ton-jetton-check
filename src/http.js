@@ -6,6 +6,21 @@ const lastCallAt = new Map();
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/** Retry-After ممكن يكون ثواني أو تاريخ. بيرجع مللي ثانية أو null. */
+function retryAfterMs(value) {
+  if (!value) return null;
+  const secs = Number(value);
+  if (Number.isFinite(secs)) return Math.max(0, secs * 1000);
+  const at = Date.parse(value);
+  return Number.isNaN(at) ? null : Math.max(0, at - Date.now());
+}
+
+/** باكأوف أسّي مع jitter — عشان كل العملاء ميرجعوش في نفس اللحظة. */
+function backoffMs(attempt, base = 600, cap = 8000) {
+  const raw = Math.min(cap, base * 2 ** attempt);
+  return Math.round(raw * (0.7 + Math.random() * 0.6));
+}
+
 export async function getJson(url, opts = {}) {
   return request(url, { method: 'GET', ...opts });
 }
@@ -55,8 +70,13 @@ async function request(url, opts = {}) {
 
       if (res.status === 429 || res.status >= 500) {
         lastError = new Error(`HTTP ${res.status} من ${hostKey}${res.status === 429 ? ' (rate limit)' : ''}`);
+        // 429 معناها إننا طلبنا كتير، مش إن العقد مقروء غلط. بنحترم Retry-After لو جه.
+        lastError.rateLimited = res.status === 429;
+        lastError.status = res.status;
         attempt += 1;
-        await sleep(1200 * attempt);
+        if (attempt > retries) break;
+        const wait = retryAfterMs(res.headers.get('retry-after')) ?? backoffMs(attempt);
+        await sleep(Math.min(20000, wait));
         continue;
       }
       if (!res.ok) {

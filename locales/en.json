@@ -2,13 +2,15 @@
   "lang": "en",
   "dir": "ltr",
   "src": {
-    "chain": "chain — toncenter get_jetton_data",
+    "chain": "the chain — get_jetton_data",
     "code": "contract code (read from chain, hashed locally)",
     "impl": "implementation registry data/implementations.json",
     "source": "published source code",
     "spec": "TEP-74 spec",
     "indexer": "tonapi indexer (not the chain)",
-    "market": "DexScreener (not the chain)"
+    "market": "DexScreener (not the chain)",
+    "indexer_v3": "toncenter v3 indexer (not the chain)",
+    "storage": "the chain — the master data cell (decoded by us)"
   },
   "status": {
     "yes": "Yes",
@@ -69,7 +71,11 @@
       "ev_wallet": "The account is a wallet (single key)",
       "ev_contract": "The account is a contract (not a wallet)",
       "ev_name": "Registered name: {name}",
-      "ev_scam": "The indexer marks it as scam"
+      "ev_scam": "The indexer marks it as scam",
+      "ev_unparsed": "The response returned admin_address in a non-cell shape we could not parse, so the answer is not knowable from the chain.",
+      "ev_indexed": "The indexer (toncenter v3) reports the admin as {address} — this is not the contract speaking; the contract returned a shape we could not parse.",
+      "ev_storage_none": "we decoded the master data cell ourselves: there is no room for an admin address in it (supply and the mint flag, nothing else).",
+      "ev_indexed_conflict": "toncenter v3 says an admin exists ({address}) — this contradicts two chain reads, and it is recorded rather than hidden."
     },
     "mint": {
       "question": "Is the mint authority still live?",
@@ -170,7 +176,7 @@
       "ev_source": "These numbers come from an indexer: distribution requires walking every jetton wallet, which no get-method exposes",
       "ev_none": "No holder data available from the indexer right now",
       "answer": "Largest holder {top1} — top 10 {top10}",
-      "summary": "Top 10: {pct}"
+      "summary": "{pct}"
     },
     "liquidity": {
       "question": "Where is the liquidity and how much?",
@@ -236,7 +242,15 @@
     "sources_notes": "Source notes:",
     "disclaimer": "The tool states facts and their sources — not advice to buy, sell or hold.",
     "supply_line": "{supply} {symbol} — {raw} base units",
-    "supply_raw_line": "{raw} base units (decimals unknown)"
+    "supply_raw_line": "{raw} base units (decimals unknown)",
+    "cause_head": "Not read — by cause, not by line:",
+    "cause_line": "Questions {questions}: {cause}",
+    "cause": {
+      "code": "the wallet/master code is not in the registry, so what it allows is unknown",
+      "liquidity": "no trading pairs visible to the index, or the index refused the request",
+      "lplock": "LP lock lives outside the token contract and the tool does not read LP wallets"
+    },
+    "cause_line_one": "Question {question}: {cause}"
   },
   "history": {
     "timeline_title": "Timeline: {name}",
@@ -297,7 +311,8 @@
     "tracked_none": "No tracked addresses.",
     "tracked_header": "Tracked addresses ({n}):",
     "tracked_days": " — {n} day(s) recorded",
-    "unknown_lang": "Unsupported language: {lang} — available: ar, en"
+    "unknown_lang": "Unsupported language: {lang} — available: ar, en",
+    "error_stack_shape": "The stack returned by the contract was not the expected shape (a non-cell value). Tried twice. That is a problem with the responder, not with the contract itself."
   },
   "notes": {
     "indexer_meta_failed": "the tonapi indexer did not return token data: {message}",
@@ -306,7 +321,15 @@
     "master_hash_mismatch": "our locally computed master code hash does not match the indexer's — we used ours.",
     "master_hash_failed": "could not compute the master code hash locally: {message}",
     "library_failed": "the code library did not answer: {message}",
-    "inline_hash_failed": "could not hash the inline code: {message}"
+    "inline_hash_failed": "could not hash the inline code: {message}",
+    "v3_failed": "toncenter v3 indexer did not answer for the master: {message}",
+    "v3_holders_failed": "toncenter v3 indexer did not answer for holders: {message}",
+    "admin_shape_malformed": "the node returned a malformed stack ({shape}) — re-read before judging",
+    "method_read_failed": "the get-method did not answer: {message}",
+    "storage_read_failed": "could not read the master data cell: {message}",
+    "supply_mismatch": "storage supply ({storage}) differs from the get-method ({method}) — the stored value is used.",
+    "mintable_mismatch": "the storage mintable flag ({storage}) differs from the get-method ({method}) — recorded as a contradiction, mint is left unknown.",
+    "admin_mismatch": "the get-method returned addr_none but storage holds an address ({storage}) — the storage address is used and the difference recorded."
   },
   "errors": {
     "address_empty": "No address given.",
@@ -326,5 +349,68 @@
     "empty_cell": "the cell came back empty",
     "cell_short": "cell shorter than expected",
     "library_boc": "no boc in the response"
+  },
+  "bot": {
+    "help": "Send me a TON token contract address and I will tell you what the code allows.\n\n/check <address> — quick check\n/full <address> — the full report\n/track <address> — daily history\n/untrack <address> — stop tracking\n/history <address> — the timeline\n/lang ar|en — change language\n\nNo buy or sell advice. The tool states facts with their source, and says \"Not knowable from the chain\" when the answer is not on-chain.",
+    "need_address": "Send the token contract address after the command. Example:\n/check EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs",
+    "bad_address": "That is not a valid TON address. Send the token contract address itself (starts with EQ or UQ, or the 0:hex form).",
+    "rate_limited": "You have hit the limit of {limit} checks per hour. Try again later.",
+    "error_generic": "Could not read the contract right now. Try again shortly.",
+    "unknown_addr": "No history for this address. /track it first.",
+    "tracked": "Tracking daily: {address}",
+    "track_ok_history": "Today's line is recorded. /history when you want the timeline.",
+    "already_tracked": "Already tracked.",
+    "untracked": "Removed from tracking.",
+    "not_tracked": "Not tracked.",
+    "lang_set": "Language is now English.",
+    "lang_usage": "Use /lang ar or /lang en.",
+    "code_line": "Code: {name}",
+    "code_unknown": "Code: not known to the tool (hash {hash})",
+    "code_unverified": "Code: {name} — but we could not confirm it is the one running",
+    "not_known": "Not knowable: {list}",
+    "not_known_none": "Every question above was answered from the chain or from code that was read.",
+    "footer": "/full full details · /history timeline · /track daily tracking",
+    "chunk_note": "({i}/{n})",
+    "short": {
+      "admin": "Admin",
+      "mint": "Mint",
+      "freeze": "Freeze",
+      "forcemove": "Move others",
+      "upgrade": "Replace code",
+      "metadata": "Metadata",
+      "cap": "Supply cap",
+      "pause": "Stop trading",
+      "holders": "Top 10",
+      "liquidity": "Liquidity",
+      "lplock": "LP lock",
+      "verified": "Verification"
+    },
+    "list_sep": ", ",
+    "shortv": {
+      "admin_yes": "present",
+      "admin_no": "none"
+    },
+    "error_detail": "Could not read the contract right now.\nThe reason returned: {reason}\nIf that is a network error, the problem is the server's connection, not the contract.",
+    "error_rate_limited": "Too many requests to the TON network in a short window, and it refused (429). Try again in about half a minute.",
+    "unknown_short": "not read",
+    "unknown_one": "1 thing not read — /full says which and why",
+    "unknown_two": "2 things not read — /full says which and why",
+    "unknown_many": "{n} things not read — /full says which and why",
+    "lead": {
+      "control": "Control",
+      "control_admin": "Admin on the contract: {address}",
+      "control_some": "The contract has an admin",
+      "control_none": "No admin on the contract",
+      "balance": "Your balance",
+      "balance_both": "The admin can freeze it and move it",
+      "balance_none": "Nobody can freeze it or move it",
+      "balance_freeze_only": "The admin can freeze it; moving it is not known",
+      "balance_move_only": "The admin can move it; freezing it is not known",
+      "supply": "Supply",
+      "supply_pct": "Top 10 hold {pct}",
+      "mint": "Mint",
+      "liquidity": "Liquidity",
+      "balance_code_unknown": "not read — the wallet code is not known to the tool"
+    }
   }
 }

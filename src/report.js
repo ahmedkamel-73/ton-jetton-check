@@ -10,6 +10,51 @@ const HEAVY = '═'.repeat(66);
 
 const pad = (s, n = 15) => (String(s).length >= n ? String(s) : String(s) + ' '.repeat(n - String(s).length));
 
+/** أرقام الأسئلة مضغوطة: 3، 4، 5، 6، 8 -> 3–6، 8 */
+function compressNumbers(nums) {
+  const sorted = [...nums].sort((a, b) => a - b);
+  const out = [];
+  let i = 0;
+  while (i < sorted.length) {
+    let j = i;
+    while (j + 1 < sorted.length && sorted[j + 1] === sorted[j] + 1) j += 1;
+    if (j - i >= 2) out.push(`${sorted[i]}–${sorted[j]}`);
+    else out.push(sorted.slice(i, j + 1).join('، '));
+    i = j + 1;
+  }
+  return out.join('، ');
+}
+
+/**
+ * الأسئلة اللي مش معروفة بتتجمّع بالسبب مش بالسطر: عشر أسئلة واقفة على
+ * «الكود مش في السجل» هي سبب واحد. التفصيل بيفضل في قسم التفاصيل.
+ */
+function unknownCauses(flags, walletImpl) {
+  const map = new Map();
+  for (const f of flags) {
+    if (f.status !== 'unknown') continue;
+    const cause = f.key === 'liquidity' || f.key === 'lplock' ? f.key : !walletImpl ? 'code' : f.key;
+    if (!map.has(cause)) map.set(cause, []);
+    map.get(cause).push(f.n);
+  }
+  return [...map.entries()].map(([cause, nums]) => ({ cause, nums }));
+}
+
+function causeLine(c) {
+  const cause = causeText(c.cause);
+  if (c.nums.length === 1) return t('report.cause_line_one', { question: String(c.nums[0]), cause });
+  return t('report.cause_line', { questions: compressNumbers(c.nums), cause });
+}
+
+function causeText(cause) {
+  const key = `report.cause.${cause}`;
+  const v = t(key);
+  if (v !== key) return v;
+  const short = `bot.short.${cause}`;
+  const s2 = t(short);
+  return s2 !== short ? s2 : cause;
+}
+
 export function renderReport({ address, token, chain, walletCode, walletImpl, minterCodeHash, minterVerified, minterImpl, flags, notes, meta }) {
   const out = [];
   out.push(HEAVY);
@@ -67,6 +112,14 @@ export function renderReport({ address, token, chain, walletCode, walletImpl, mi
   out.push(`  ${t('report.summary_section')}`);
   out.push(RULE);
   for (const f of flags) out.push(`${f.n}) ${f.question} ← ${f.summary}`);
+  const causes = unknownCauses(flags, walletImpl);
+  if (causes.length) {
+    out.push('');
+    out.push(`  ${t('report.cause_head')}`);
+    for (const c of causes) {
+      out.push(`  • ${causeLine(c)}`);
+    }
+  }
   out.push('');
 
   // ── details ────────────────────────────────────────────────────────────
@@ -90,7 +143,9 @@ export function renderReport({ address, token, chain, walletCode, walletImpl, mi
   out.push(`  ${t('report.unknowns_section')}`);
   out.push(RULE);
   if (unknowns.length) {
-    for (const f of unknowns) out.push(`  • ${f.question} — ${f.summary}`);
+    for (const c of unknownCauses(flags, walletImpl)) {
+      out.push(`  • ${causeLine(c)}`);
+    }
   } else {
     out.push(`  ${t('report.unknowns_none')}`);
   }
