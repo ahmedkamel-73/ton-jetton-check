@@ -57,6 +57,22 @@
         "change_metadata_uri — يغيّر لينك بيانات العملة",
         "upgrade — يغيّر كود العقد والبيانات بالكامل"
       ]
+    },
+    "acton-jetton-v2-1-wallet": {
+      "name": "محفظة Jetton v2.1 (Acton / minter.ton.org)",
+      "lock_detail": "الكود مفيهوش أي آلية قفل أو تجميد: التحويل والحرق بيتطلبوا إن المرسل هو المالك بالظبط، ومفيش set_status ولا حقل status مخزّن.",
+      "move_detail": "مفيش أي مسار يخلي الماستر يحرّك أو يحرق رصيد حد تاني — كل عمليات الرصيد بتيجي من المالك نفسه.",
+      "verification": "هاش كود المحفظة اللي على الأونشين = هاش خلية كود المحفظة الجوه الـbuild artifact المنشور بتاع الماستر"
+    },
+    "acton-jetton-v2-1-minter": {
+      "name": "ماستر Jetton v2.1 (Acton / minter.ton.org)",
+      "verification": "هاش الـbuild artifact المنشور طابق هاش كود الماستر اللي على الأونشين",
+      "admin_ops": [
+        "mint — يسك عملات لعنوان (للأدمن بس)",
+        "change_admin / claim_admin / drop_admin — يغيّر الأدمن، أو ينقل الملكية، أو يلغيها نهائي",
+        "change_metadata — يغيّر بيانات العملة",
+        "upgrade — يستبدل كود العقد والبيانات"
+      ]
     }
   },
   "flag": {

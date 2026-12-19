@@ -28,6 +28,16 @@
       "can_lock_wallet": false,
       "master_can_move_balance": false,
       "has_get_status": false
+    },
+    "7bfa53bce90ce26cd368ec2989eba2bd15d286104742f0e04659f485a03012ba": {
+      "id": "acton-jetton-v2-1-wallet",
+      "source": "https://github.com/ton-blockchain/acton-contracts/tree/92225ba47468edde6c86e0a68218b27f4b721890/jetton-v2.1/contracts/JettonWallet.tolk",
+      "artifact": "https://raw.githubusercontent.com/ton-blockchain/minter/main/src/lib/contracts/jetton-v2-minter.compiled.json",
+      "artifact_note": "كود المحفظة خلية جوه الـartifact بتاع الماستر؛ هاش الخلية = 7bfa53bc… (اتحسب عندنا)",
+      "verified_at": "2026-12-19",
+      "can_lock_wallet": false,
+      "master_can_move_balance": false,
+      "has_get_status": false
     }
   },
   "minter_codes": {
@@ -52,6 +62,18 @@
       "has_change_metadata": true,
       "has_upgrade": true,
       "has_call_to": false
+    },
+    "6bf8f48ca97d3fd9c8e553344efe7af030c322459e2ee2197a052162f1961bfb": {
+      "id": "acton-jetton-v2-1-minter",
+      "source": "https://github.com/ton-blockchain/acton-contracts/tree/92225ba47468edde6c86e0a68218b27f4b721890/jetton-v2.1/contracts/JettonMinter.tolk",
+      "artifact": "https://raw.githubusercontent.com/ton-blockchain/minter/main/src/lib/contracts/jetton-v2-minter.compiled.json",
+      "verified_at": "2026-12-19",
+      "has_mint": true,
+      "has_change_admin": true,
+      "has_change_metadata": true,
+      "has_upgrade": true,
+      "has_call_to": false,
+      "has_drop_admin": true
     }
   }
 }

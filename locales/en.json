@@ -57,6 +57,22 @@
         "change_metadata_uri — change the token metadata link",
         "upgrade — replace the contract code and data entirely"
       ]
+    },
+    "acton-jetton-v2-1-wallet": {
+      "name": "Jetton v2.1 wallet (Acton / minter.ton.org)",
+      "lock_detail": "The code has no lock or freeze mechanism at all: transfer and burn require the sender to be the owner, and there is no set_status and no stored status field.",
+      "move_detail": "There is no path for the master to move or burn anyone else's balance — every balance operation comes from the owner.",
+      "verification": "the wallet code hash on chain equals the hash of the wallet code cell inside the published master build artifact"
+    },
+    "acton-jetton-v2-1-minter": {
+      "name": "Jetton v2.1 master (Acton / minter.ton.org)",
+      "verification": "the published build artifact hash equals the master code hash on chain",
+      "admin_ops": [
+        "mint — mints tokens to an address (admin only)",
+        "change_admin / claim_admin / drop_admin — changes the admin, hands it over, or removes it for good",
+        "change_metadata — changes the token metadata",
+        "upgrade — replaces the contract code and data"
+      ]
     }
   },
   "flag": {
