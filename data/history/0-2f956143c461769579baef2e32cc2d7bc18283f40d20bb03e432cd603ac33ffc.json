@@ -1,0 +1,27 @@
+{
+  "address": "EQAvlWFDxGF2lXm67y4yzC17wYKD9A0guwPkMs1gOsM__NOT",
+  "raw": "0:2f956143c461769579baef2e32cc2d7bc18283f40d20bb03e432cd603ac33ffc",
+  "entries": [
+    {
+      "date": "2026-12-19",
+      "captured_at": "2026-12-19T09:21:00.982Z",
+      "admin": "none",
+      "master_code_hash": "f83d05490af7c9cc58019488c7b253c9492d49c25d12d09383e52e81537e343a",
+      "wallet_code_hash": "ba2918c8947e9b25af9ac1b883357754173e5812f807a3d6e642a14709595395",
+      "wallet_code_kind": "library",
+      "total_supply": "102452655868343930134",
+      "decimals": 9,
+      "metadata_kind": "onchain",
+      "metadata_uri": null,
+      "top1_share_pct": 10.6058,
+      "top10_share_pct": 44.1193,
+      "holders_count": 2854723,
+      "verification": "موثقة عند الفهرس (whitelist)",
+      "known_wallet_impl": "محفظة jetton-contract (TON Foundation)",
+      "known_minter_impl": "ماستر jetton-contract (TON Foundation)",
+      "token_name": "Notcoin",
+      "token_symbol": "NOT",
+      "note": null
+    }
+  ]
+}

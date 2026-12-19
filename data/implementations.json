@@ -1,0 +1,57 @@
+{
+  "updated": "2026-12-19",
+  "note": "سجل تنفيذات أكواد معلومة. كل مدخل هنا اتأكد إن هاش الكود اللي على الأونشين = هاش الـbuild artifact المنشور في المستودع المصدر. النصوص (الاسم والشرح) في locales/<lang>.json تحت مفتاح impl.<id>. لو البصمة مش هنا، الأداة بتقول «مش معروف من الأونشين» وبتحط البصمة عشان حد يضيفها.",
+  "wallet_codes": {
+    "8f452d7a4dfd74066b682365177259ed05734435be76b5fd4bd5d8af2b7c3d68": {
+      "id": "tether-stablecoin-wallet",
+      "source": "https://github.com/ton-blockchain/stablecoin-contract/blob/main/contracts/jetton-wallet.fc",
+      "artifact": "https://raw.githubusercontent.com/ton-blockchain/stablecoin-contract/main/build/JettonWallet.compiled.json",
+      "verified_at": "2026-12-19",
+      "can_lock_wallet": true,
+      "master_can_move_balance": true,
+      "has_get_status": true
+    },
+    "ba2918c8947e9b25af9ac1b883357754173e5812f807a3d6e642a14709595395": {
+      "id": "ton-foundation-jetton-wallet",
+      "source": "https://github.com/ton-blockchain/jetton-contract/blob/main/contracts/jetton-wallet.fc",
+      "artifact": "https://raw.githubusercontent.com/ton-blockchain/jetton-contract/main/build/JettonWallet.compiled.json",
+      "verified_at": "2026-12-19",
+      "can_lock_wallet": false,
+      "master_can_move_balance": false,
+      "has_get_status": true
+    },
+    "a760d629d5343e76d045017d9dc216fc8a307a8377815feb2b0a5c490e733486": {
+      "id": "tep74-reference-wallet",
+      "source": "https://github.com/ton-blockchain/token-contract/blob/main/ft/jetton-wallet.fc",
+      "artifact": "https://raw.githubusercontent.com/ton-blockchain/token-contract/main/ft/build/jetton-wallet.boc",
+      "verified_at": "2026-12-19",
+      "can_lock_wallet": false,
+      "master_can_move_balance": false,
+      "has_get_status": false
+    }
+  },
+  "minter_codes": {
+    "18d5b6e780ff0bb451254c2c760d09d6e485638cd1407abb97078752c3c1c9ee": {
+      "id": "tether-stablecoin-minter",
+      "source": "https://github.com/ton-blockchain/stablecoin-contract/blob/main/contracts/jetton-minter.fc",
+      "artifact": "https://raw.githubusercontent.com/ton-blockchain/stablecoin-contract/main/build/JettonMinter.compiled.json",
+      "verified_at": "2026-12-19",
+      "has_mint": true,
+      "has_change_admin": true,
+      "has_change_metadata": true,
+      "has_upgrade": true,
+      "has_call_to": true
+    },
+    "f83d05490af7c9cc58019488c7b253c9492d49c25d12d09383e52e81537e343a": {
+      "id": "ton-foundation-jetton-minter",
+      "source": "https://github.com/ton-blockchain/jetton-contract/blob/main/contracts/jetton-minter.fc",
+      "artifact": "https://raw.githubusercontent.com/ton-blockchain/jetton-contract/main/build/JettonMinter.compiled.json",
+      "verified_at": "2026-12-19",
+      "has_mint": true,
+      "has_change_admin": true,
+      "has_change_metadata": true,
+      "has_upgrade": true,
+      "has_call_to": false
+    }
+  }
+}

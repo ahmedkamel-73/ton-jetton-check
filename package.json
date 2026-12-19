@@ -1,0 +1,29 @@
+{
+  "name": "jetton-check",
+  "version": "0.2.0",
+  "description": "فاحص عملات TON — تقرير عربي للمشتري من بيانات الأونشين وكود العقد، وسجل تاريخي",
+  "type": "module",
+  "bin": {
+    "jetton-check": "bin/jetton-check.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node bin/jetton-check.js",
+    "test": "node --test test/offline.test.mjs test/diff.test.mjs test/i18n.test.mjs",
+    "snapshot": "node bin/jetton-check.js --snapshot",
+    "demo": "node bin/jetton-check.js EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs",
+    "demo:en": "node bin/jetton-check.js EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs --lang en"
+  },
+  "keywords": [
+    "ton",
+    "jetton",
+    "tep-74",
+    "security",
+    "arabic",
+    "history"
+  ],
+  "license": "MIT",
+  "dependencies": {}
+}

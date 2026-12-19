@@ -1,0 +1,158 @@
+══════════════════════════════════════════════════════════════════
+  TON token check — a buyer's report
+══════════════════════════════════════════════════════════════════
+Name            Tether USD (USD₮)
+Contract        EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs
+Raw address     0:b113a994b5024a16719f69139328eb759596c38a25f59028b146fecdc3621dfe
+Network         TON mainnet
+Checked at      2026-12-19 11:25 (Cairo time)
+Supply          1,429,976,002.51 USD₮ — 1,429,976,002,510,000 base units
+
+──────────────────────────────────────────────────────────────────
+  Contract code — which code is actually running
+──────────────────────────────────────────────────────────────────
+Jetton wallet   library reference (the code lives in a masterchain library)
+                code hash 8f452d7a4dfd74066b682365177259ed05734435be76b5fd4bd5d8af2b7c3d68
+                ✓ the hash of the code returned from the library equals the library hash the contract points at
+                ✓ matches stablecoin wallet (Tether) — ton-blockchain/stablecoin-contract
+Master          code hash 18d5b6e780ff0bb451254c2c760d09d6e485638cd1407abb97078752c3c1c9ee
+                ✓ computed locally from the master code on-chain
+                ✓ matches stablecoin master (Tether) — ton-blockchain/stablecoin-contract
+
+──────────────────────────────────────────────────────────────────
+  Summary
+──────────────────────────────────────────────────────────────────
+1) Who controls the contract? ← Has an admin
+2) Is the mint authority still live? ← Yes
+3) Can the admin freeze or block balances? ← Yes
+4) Can the admin move or burn anyone's balance? ← Yes
+5) Can the admin change the token's metadata? ← Yes
+6) Can the admin replace the contract's own code? ← Yes
+7) Is there a supply cap? ← No cap in the standard
+8) Can trading be stopped? ← Yes (by locking the wallet)
+9) Who holds the supply? (holder distribution) ← Top 10: 80.40%
+10) Where is the liquidity and how much? ← $10.64M
+11) Is the liquidity locked (LP lock)? ← Not knowable from the chain
+12) Is the token verified? ← Verified by the indexer (whitelist)
+
+──────────────────────────────────────────────────────────────────
+  Details and evidence
+──────────────────────────────────────────────────────────────────
+
+1) Who controls the contract?
+   Status: Yes — the contract has an admin
+   • admin_address = 0:6440fe3c69410383963945173c4b11479bf0b9b4d7090e58777bda581c2f9998
+     [chain — toncenter get_jetton_data]
+   • The account is a wallet (single key)
+     [tonapi indexer (not the chain)]
+
+2) Is the mint authority still live?
+   Status: Yes — an admin exists and the flag is -1
+   • mintable = -1 (mintable)
+     [chain — toncenter get_jetton_data]
+   • admin_address = 0:6440fe3c69410383963945173c4b11479bf0b9b4d7090e58777bda581c2f9998
+     [chain — toncenter get_jetton_data]
+   • This master code has op::mint, and the code requires sender == admin (throw_unless(not_owner, sender == admin))
+     [published source code]
+
+3) Can the admin freeze or block balances?
+   Status: Yes — the wallet code has a locking mechanism, and an admin exists
+   • Wallet code: stablecoin wallet (Tether) — ton-blockchain/stablecoin-contract
+     [implementation registry data/implementations.json]
+   • https://github.com/ton-blockchain/stablecoin-contract/blob/main/contracts/jetton-wallet.fc
+     [published source code]
+   • The hash of the code returned from the library equals the library hash the contract points at (8f452d7a4dfd7406…)
+     [contract code (read from chain, hashed locally)]
+   • The wallet stores a 4-bit status: bit 1 blocks sending, bit 2 blocks receiving. The set_status message (0xeed236d3) is accepted from the master only.
+     [published source code]
+   • The master sends set_status to the wallet, and the master is controlled by the admin.
+     [published source code]
+
+4) Can the admin move or burn anyone's balance?
+   Status: Yes — the admin can move or burn anyone's balance
+   • The wallet accepts transfer and burn from the master even when the sender is not the owner (is_from_master), and the master has op::call_to, which sends those messages to any wallet.
+     [published source code]
+
+5) Can the admin change the token's metadata?
+   Status: Yes — the admin can change the token's metadata
+   • Metadata is stored on-chain — first byte 0x00
+     [chain — toncenter get_jetton_data]
+   • The master code has op::change_metadata_uri — it changes the metadata link (admin only)
+     [published source code]
+
+6) Can the admin replace the contract's own code?
+   Status: Yes — the admin can replace the entire contract code
+   • Master code: stablecoin master (Tether) — ton-blockchain/stablecoin-contract
+     [implementation registry data/implementations.json]
+   • https://github.com/ton-blockchain/stablecoin-contract/blob/main/contracts/jetton-minter.fc
+     [published source code]
+   • The master code has op::upgrade, which takes new code and data and replaces them (set_code + set_data)
+     [published source code]
+
+7) Is there a supply cap?
+   Status: No — the standard has no supply-cap field
+   • get_jetton_data returns only the current supply and the mint flag. TEP-74 has no supply-cap field
+     [TEP-74 spec]
+   • Current supply: 1,429,976,002.51 (1,429,976,002,510,000 base units)
+     [chain — toncenter get_jetton_data]
+
+8) Can trading be stopped?
+   Status: Yes — the admin can lock a wallet, and its holder cannot sell
+   • A locked wallet (bit 1) cannot send tokens — so its holder cannot sell
+     [published source code]
+   • Trading itself happens on DEX contracts separate from the token contract; the tool does not inspect them
+     [DexScreener (not the chain)]
+
+9) Who holds the supply? (holder distribution)
+   Status: Largest holder 66.23% — top 10 80.40%
+   • Largest holder: 66.23% of supply (tether-treasury.ton)
+     [tonapi indexer (not the chain)]
+   • Top 10 holders: 80.40% of supply
+     [tonapi indexer (not the chain)]
+   • Registered holders: 3,126,381
+     [tonapi indexer (not the chain)]
+   • These numbers come from an indexer: distribution requires walking every jetton wallet, which no get-method exposes
+     [tonapi indexer (not the chain)]
+
+10) Where is the liquidity and how much?
+   Status: Observed liquidity $10.64M across 30 pairs (indexer coverage, not the whole market)
+   • Total liquidity across 30 TON pairs: $10.64M — that is what the index sees; coverage may be incomplete
+     [DexScreener (not the chain)]
+   • stonfi — USD₮/GRAM — liquidity $3.87M — https://dexscreener.com/ton/eqd8tj8xewb1spnre4d89yo3jl0w0eibnns4ibahaumdfize
+     [DexScreener (not the chain)]
+   • stonfi — USD₮/GRAM — liquidity $3.77M — https://dexscreener.com/ton/eqcgscrze1xbywqwdvdi6mzp-gacawfv6zxuajousqemxku4
+     [DexScreener (not the chain)]
+   • stonfi — STON/USD₮ — liquidity $610.9K — https://dexscreener.com/ton/eqbbsmjylrj-xje4eqmbtgabvpq34tf_hwiageaugub5sngo
+     [DexScreener (not the chain)]
+
+11) Is the liquidity locked (LP lock)?
+   Status: Not knowable from the chain
+   • LP lock is decided by the DEX's lock contract or by whoever holds the LP balance — entirely outside the token contract
+     [DexScreener (not the chain)]
+   • This version does not read DEX contracts or LP wallets
+     [DexScreener (not the chain)]
+
+12) Is the token verified?
+   Status: Verified by the indexer (whitelist)
+   • The indexer says: whitelist. That is a tonapi classification, not a chain verdict
+     [tonapi indexer (not the chain)]
+
+──────────────────────────────────────────────────────────────────
+  What the chain does not answer
+──────────────────────────────────────────────────────────────────
+  • Is the liquidity locked (LP lock)? — Not knowable from the chain
+  • LP lock, and DEX contracts — those sit outside the token contract, and the tool does not read them.
+
+──────────────────────────────────────────────────────────────────
+  Sources and limits
+──────────────────────────────────────────────────────────────────
+  • Chain: toncenter get_jetton_data (read straight from the contract).
+  • Code: the jetton wallet code is fetched from the contract (or from the library it points at) and hashed locally.
+  • Implementation registry: data/implementations.json — every entry was confirmed to match its published build artifact hash.
+  • Indexer: tonapi — name, symbol, holder count, verification status.
+  • Market: DexScreener — trading pairs and liquidity.
+  • Spec: TEP-74.
+  • There is no judgement here about price, or about whether the token is good or bad.
+
+  The tool states facts and their sources — not advice to buy, sell or hold.
+══════════════════════════════════════════════════════════════════

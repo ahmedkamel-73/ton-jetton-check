@@ -1,0 +1,27 @@
+{
+  "address": "EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs",
+  "raw": "0:b113a994b5024a16719f69139328eb759596c38a25f59028b146fecdc3621dfe",
+  "entries": [
+    {
+      "date": "2026-12-19",
+      "captured_at": "2026-12-19T09:20:55.989Z",
+      "admin": "0:6440fe3c69410383963945173c4b11479bf0b9b4d7090e58777bda581c2f9998",
+      "master_code_hash": "18d5b6e780ff0bb451254c2c760d09d6e485638cd1407abb97078752c3c1c9ee",
+      "wallet_code_hash": "8f452d7a4dfd74066b682365177259ed05734435be76b5fd4bd5d8af2b7c3d68",
+      "wallet_code_kind": "library",
+      "total_supply": "1429976002510000",
+      "decimals": 6,
+      "metadata_kind": "onchain",
+      "metadata_uri": null,
+      "top1_share_pct": 66.238,
+      "top10_share_pct": 80.4065,
+      "holders_count": 3126354,
+      "verification": "موثقة عند الفهرس (whitelist)",
+      "known_wallet_impl": "محفظة عملة مستقرة (Tether) — ton-blockchain/stablecoin-contract",
+      "known_minter_impl": "ماستر عملة مستقرة (Tether) — ton-blockchain/stablecoin-contract",
+      "token_name": "Tether USD",
+      "token_symbol": "USD₮",
+      "note": null
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+══════════════════════════════════════════════════════════════════
+  Timeline: Tether USD (USD₮)
+  EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs
+  1 day(s) recorded — 2026-12-19 to 2026-12-19
+══════════════════════════════════════════════════════════════════
+
+2026-12-19  admin 0:6440fe3c6941…  |  master 18d5b6e780…  |  wallet 8f452d7a4d…  |  supply 1,429,976,002.51  |  metadata on-chain  |  top 10 80.41%
+
+──────────────────────────────────────────────────────────────────
+  Total: 0 event(s) over 1 day(s)
+  No event means no change in the values we read — not that nothing happened.
+══════════════════════════════════════════════════════════════════

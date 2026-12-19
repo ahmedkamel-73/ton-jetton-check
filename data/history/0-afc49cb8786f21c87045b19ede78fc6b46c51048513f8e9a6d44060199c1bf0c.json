@@ -1,0 +1,27 @@
+{
+  "address": "EQCvxJy4eG8hyHBFsZ7eePxrRsUQSFE_jpptRAYBmcG_DOGS",
+  "raw": "0:afc49cb8786f21c87045b19ede78fc6b46c51048513f8e9a6d44060199c1bf0c",
+  "entries": [
+    {
+      "date": "2026-12-19",
+      "captured_at": "2026-12-19T09:21:51.307Z",
+      "admin": "none",
+      "master_code_hash": "def1128ca896a0fe3aaa0c4900ae2dcf364b39c198574d91607210591ecbb7f3",
+      "wallet_code_hash": "ba2918c8947e9b25af9ac1b883357754173e5812f807a3d6e642a14709595395",
+      "wallet_code_kind": "library",
+      "total_supply": "545217353977227105724",
+      "decimals": 9,
+      "metadata_kind": "onchain",
+      "metadata_uri": null,
+      "top1_share_pct": 20.5422,
+      "top10_share_pct": 62.2579,
+      "holders_count": 4893891,
+      "verification": "موثقة عند الفهرس (whitelist)",
+      "known_wallet_impl": "محفظة jetton-contract (TON Foundation)",
+      "known_minter_impl": null,
+      "token_name": "Dogs",
+      "token_symbol": "DOGS",
+      "note": null
+    }
+  ]
+}

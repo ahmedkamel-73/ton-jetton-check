@@ -1,0 +1,27 @@
+{
+  "address": "EQA2kCVNwVsil2EM2mB0SkXytxCqQjS4mttjDpnXmwG9T6bO",
+  "raw": "0:3690254dc15b2297610cda60744a45f2b710aa4234b89adb630e99d79b01bd4f",
+  "entries": [
+    {
+      "date": "2026-12-19",
+      "captured_at": "2026-12-19T09:21:09.741Z",
+      "admin": "none",
+      "master_code_hash": "0571976c63ec1b7550230a2609dbedb36e1b64ef8d022a16b34ea57063185b2f",
+      "wallet_code_hash": "a760d629d5343e76d045017d9dc216fc8a307a8377815feb2b0a5c490e733486",
+      "wallet_code_kind": "inline",
+      "total_supply": "99999999776549320",
+      "decimals": 9,
+      "metadata_kind": "offchain",
+      "metadata_uri": "https://static.ston.fi/jetton/ston.json",
+      "top1_share_pct": 37.3125,
+      "top10_share_pct": 86.6971,
+      "holders_count": 71349,
+      "verification": "موثقة عند الفهرس (whitelist)",
+      "known_wallet_impl": "التنفيذ المرجعي لـ TEP-74 — ton-blockchain/token-contract",
+      "known_minter_impl": null,
+      "token_name": "STON",
+      "token_symbol": "STON",
+      "note": null
+    }
+  ]
+}
