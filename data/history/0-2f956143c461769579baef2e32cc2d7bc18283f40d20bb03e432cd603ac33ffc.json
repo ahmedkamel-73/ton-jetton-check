@@ -43,6 +43,27 @@
       "token_name": "Notcoin",
       "token_symbol": "NOT",
       "note": null
+    },
+    {
+      "date": "2026-12-21",
+      "captured_at": "2026-12-21T10:41:12.907Z",
+      "admin": "none",
+      "master_code_hash": "f83d05490af7c9cc58019488c7b253c9492d49c25d12d09383e52e81537e343a",
+      "wallet_code_hash": "ba2918c8947e9b25af9ac1b883357754173e5812f807a3d6e642a14709595395",
+      "wallet_code_kind": "library",
+      "total_supply": "102452655868343930134",
+      "decimals": 9,
+      "metadata_kind": "onchain",
+      "metadata_uri": null,
+      "top1_share_pct": null,
+      "top10_share_pct": null,
+      "holders_count": null,
+      "verification": "موثقة عند الفهرس (whitelist)",
+      "known_wallet_impl": null,
+      "known_minter_impl": null,
+      "token_name": "Notcoin",
+      "token_symbol": "NOT",
+      "note": null
     }
   ]
 }
