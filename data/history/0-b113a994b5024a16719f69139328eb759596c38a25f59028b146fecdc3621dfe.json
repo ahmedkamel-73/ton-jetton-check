@@ -64,6 +64,27 @@
       "token_name": "Tether USD",
       "token_symbol": "USD₮",
       "note": null
+    },
+    {
+      "date": "2026-12-22",
+      "captured_at": "2026-12-22T10:18:50.128Z",
+      "admin": "0:6440fe3c69410383963945173c4b11479bf0b9b4d7090e58777bda581c2f9998",
+      "master_code_hash": "18d5b6e780ff0bb451254c2c760d09d6e485638cd1407abb97078752c3c1c9ee",
+      "wallet_code_hash": "8f452d7a4dfd74066b682365177259ed05734435be76b5fd4bd5d8af2b7c3d68",
+      "wallet_code_kind": "library",
+      "total_supply": "1429976002510000",
+      "decimals": 6,
+      "metadata_kind": "onchain",
+      "metadata_uri": null,
+      "top1_share_pct": null,
+      "top10_share_pct": null,
+      "holders_count": null,
+      "verification": "موثقة عند الفهرس (whitelist)",
+      "known_wallet_impl": null,
+      "known_minter_impl": null,
+      "token_name": "Tether USD",
+      "token_symbol": "USD₮",
+      "note": null
     }
   ]
 }

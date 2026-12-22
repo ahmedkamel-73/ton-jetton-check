@@ -64,6 +64,27 @@
       "token_name": "Dogs",
       "token_symbol": "DOGS",
       "note": null
+    },
+    {
+      "date": "2026-12-22",
+      "captured_at": "2026-12-22T10:19:02.493Z",
+      "admin": "none",
+      "master_code_hash": "def1128ca896a0fe3aaa0c4900ae2dcf364b39c198574d91607210591ecbb7f3",
+      "wallet_code_hash": "ba2918c8947e9b25af9ac1b883357754173e5812f807a3d6e642a14709595395",
+      "wallet_code_kind": "library",
+      "total_supply": "545217353977227105724",
+      "decimals": 9,
+      "metadata_kind": "onchain",
+      "metadata_uri": null,
+      "top1_share_pct": null,
+      "top10_share_pct": null,
+      "holders_count": null,
+      "verification": "موثقة عند الفهرس (whitelist)",
+      "known_wallet_impl": null,
+      "known_minter_impl": null,
+      "token_name": "Dogs",
+      "token_symbol": "DOGS",
+      "note": null
     }
   ]
 }
