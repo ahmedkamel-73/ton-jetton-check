@@ -85,6 +85,27 @@
       "token_name": "STON",
       "token_symbol": "STON",
       "note": null
+    },
+    {
+      "date": "2026-12-23",
+      "captured_at": "2026-12-23T10:08:52.020Z",
+      "admin": "none",
+      "master_code_hash": "0571976c63ec1b7550230a2609dbedb36e1b64ef8d022a16b34ea57063185b2f",
+      "wallet_code_hash": "a760d629d5343e76d045017d9dc216fc8a307a8377815feb2b0a5c490e733486",
+      "wallet_code_kind": "inline",
+      "total_supply": "99999999776549320",
+      "decimals": 9,
+      "metadata_kind": "offchain",
+      "metadata_uri": "https://static.ston.fi/jetton/ston.json",
+      "top1_share_pct": null,
+      "top10_share_pct": null,
+      "holders_count": null,
+      "verification": "موثقة عند الفهرس (whitelist)",
+      "known_wallet_impl": null,
+      "known_minter_impl": null,
+      "token_name": "STON",
+      "token_symbol": "STON",
+      "note": null
     }
   ]
 }
